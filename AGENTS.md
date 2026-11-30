@@ -153,6 +153,11 @@ Status: idle             Last: Committed streaming export
   retrofit existing UI, but any **new** UI, page, theme, or visual asset
   defaults to greyscale, with color reserved for sparing emphasis
   (status indicators, calls to action, highlights).
+  - **Exception: announcement banner tiles** (the first image in a news
+    post, in `adoption/assets/`) can be in full colour and use the logos
+    of the apps and formats they're about (Word, Acrobat, and so on).
+    They show up in RSS readers and on the home page, where they need to
+    catch the eye.
 - **Content style guide.** Codifies what's already the dominant, consistent
   usage across properties — not a new convention. When copy needs to be
   written or touched, match these; when in doubt, match the surrounding page
