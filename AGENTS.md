@@ -225,6 +225,16 @@ Status: idle             Last: Committed streaming export
   strategy, market analysis, and scratchpad notes belong in the
   **private** `mdzip-project/planning` repo (local:
   `../planning`) — never here.
+- **Release checklists and private notes go in the repo's `private/`
+  folder.** Every repo's `.gitignore` has a plain `private/` line, so the
+  public file names nothing in it. Keep a repo's publish/release checklist
+  there (e.g. `private/RELEASE_CHECKLIST.md`), not in the repo root and not
+  as its own `.gitignore` line. The exception is mdzip-studio's
+  `RELEASE_CHECKLIST.md`, which stays public. `private/` is backed up to
+  the private `planning` repo by `node scripts/backup-private.mjs` (run
+  from `planning`; copies documents only, into `repo-private/<repo>/`):
+  run it after changing a checklist, before a `planning` commit. Edit the
+  copy in the repo, never the backup.
 - **Durable notes must be agent-agnostic.** Record project-wide facts,
   conventions, and decisions in shared files any agent can discover
   (this file, `docs/`, or the `planning` repo) — not in
