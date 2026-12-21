@@ -147,17 +147,23 @@ Status: idle             Last: Committed streaming export
   entries to what the user gets, not how it works; the help pages carry the
   detail. Fixes and changes to released features still get entries.
 
-- **Visual theme: black/white/greyscale, color for emphasis only.** The
-  project is moving to a greyscale theme across all properties
-  (mdzip.org, dashboard, editor demo, Studio, brand assets). Don't
-  retrofit existing UI, but any **new** UI, page, theme, or visual asset
-  defaults to greyscale, with color reserved for sparing emphasis
-  (status indicators, calls to action, highlights).
-  - **Exception: announcement banner tiles** (the first image in a news
-    post, in `adoption/assets/`) can be in full colour and use the logos
-    of the apps and formats they're about (Word, Acrobat, and so on).
-    They show up in RSS readers and on the home page, where they need to
-    catch the eye.
+- **Visual theme: MDZip's own look is greyscale; color is for emphasis
+  and for other people's work.** A spec is boring, and should be: MDZip's
+  own UI, pages, themes and brand assets are black, white and grey across
+  all properties (mdzip.org, dashboard, editor demo, Studio). The point of
+  the spec is to make other developers' work better, and the site
+  advertises that work, so it shouldn't look boring. Don't retrofit
+  existing UI, but anything **new** follows this:
+  - **Our own design** defaults to greyscale, with color reserved for
+    sparing emphasis (status indicators, calls to action, highlights).
+  - **Other people's work** (app and format logos, press badges, the apps
+    and libraries that work with MDZip, screenshots of their apps) appears
+    in its own colors. Don't make grey copies of it.
+  - **Announcement banner tiles** (the first image in a news post, in
+    `adoption/assets/`) are about other apps and formats, so they're in
+    full colour with those apps' logos (Word, Acrobat, and so on). They
+    show up in RSS readers and on the home page, where they need to catch
+    the eye.
 - **Content style guide.** Codifies what's already the dominant, consistent
   usage across properties — not a new convention. When copy needs to be
   written or touched, match these; when in doubt, match the surrounding page
