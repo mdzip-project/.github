@@ -22,9 +22,9 @@ one core does not automatically become a requirement for all cores.
   as the gate that approves its own merge. The hub never bypasses them.
 - Work confined to a single repository belongs in that repository.
 - An initiative that spans repos is a set of per-repo issues that link to
-  each other (e.g. a Studio issue and its VS Code counterpart), plus each
-  repo's `UPSTREAM_REQUESTS.md` for blocking dependencies — not a single
-  tracking doc in the hub.
+  each other (e.g. a Studio issue and its VS Code counterpart). When one
+  waits for another, mark it **blocked by** that issue on GitHub. There is
+  no single tracking doc in the hub.
 
 ## Work tracking
 

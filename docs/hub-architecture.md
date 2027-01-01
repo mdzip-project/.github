@@ -46,8 +46,8 @@ Current layout (grows as needed — this isn't a prescribed target):
 > would govern `.github` itself, not the org. Each product repository
 > keeps its own.
 
-> **Dependency source of truth:** the per-repository `DEPENDENCIES.md`
-> files are authoritative. A generated, aggregated dependency-graph
+> **Dependency source of truth:** each repository's own package manifest
+> is authoritative. A generated, aggregated dependency-graph
 > view is a possible future enhancement — see below.
 
 ## Workspace Model
@@ -83,8 +83,8 @@ Work that spans multiple repositories — e.g.:
 is tracked as an issue **in each repository it touches**, with the issues
 cross-linking each other (e.g. a Studio issue and its VS Code counterpart).
 There is no central roadmap or tracking document in the hub — the durable
-record lives with the code, alongside each repo's `UPSTREAM_REQUESTS.md`
-for blocking dependencies (see [Cross-Repository Workflow](#cross-repository-workflow)).
+record is the issues themselves, with GitHub's **blocked by** links for
+blocking dependencies (see [Cross-Repository Workflow](#cross-repository-workflow)).
 
 Individual feature plans belong in the repository that owns the code.
 
@@ -158,18 +158,10 @@ This makes the cascade visible instead of remembered.
 ### `AGENTS.md`
 Repository-specific instructions for AI agents.
 
-### `DEPENDENCIES.md`
-Lists upstream repositories/packages, version expectations, and public
-APIs relied upon.
-
-### `UPSTREAM_REQUESTS.md`
-Tracks open upstream GitHub issues, blocking dependencies, and links to
-downstream work.
-
-> **Keep these current in the same PR.** Whenever a PR changes a
-> dependency, it must update that repository's `DEPENDENCIES.md` (and
-> `UPSTREAM_REQUESTS.md` if applicable) in the same change. Otherwise
-> these files rot.
+Dependencies aren't listed in a file of their own: versions are in the
+repository's package manifest, and what it needs from another repository
+is an issue there (see
+[Cross-Repository Workflow](#cross-repository-workflow)).
 
 ------------------------------------------------------------------------
 
@@ -180,18 +172,17 @@ for agents are in [AGENTS.md](../AGENTS.md); the detail specific to
 recording *why* a downstream change exists:
 
 -   For a change that crosses an ownership or release boundary, open
-    an `upstream-change` issue in the target repository and link it
-    from `UPSTREAM_REQUESTS.md`. This is the durable record, even when
-    the same maintainer makes both changes.
+    an issue in the target repository and mark the downstream issue
+    **blocked by** it. This is the durable record, even when the same
+    maintainer makes both changes.
 -   For a multi-repo initiative, open an issue in each repository it
     touches and cross-link them; each side's progress lives on its own issue.
 -   After an upstream change is merged and released, update dependent
-    repositories and close the dependency issue and its
-    `UPSTREAM_REQUESTS.md` entry.
+    repositories and close the dependency issue.
 
 ### Upstream Change Template
 
-An `upstream-change` issue template can formalize this:
+What to put in that issue:
 
 ``` text
 Requesting repository:
@@ -208,6 +199,6 @@ Additional notes:
 ## Future Enhancement
 
 Consider adding a machine-readable `DEPENDENCIES.json` or
-`DEPENDENCIES.yaml` alongside `DEPENDENCIES.md` so tooling and AI
+`DEPENDENCIES.yaml` to each repository so tooling and AI
 agents can automatically build a dependency graph and identify
 downstream repositories affected by upstream changes.
