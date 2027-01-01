@@ -133,8 +133,8 @@ parity work specifically:
 | 3 | Close required gaps (Python directory enumeration, JS/.NET built-in limits, plus any the fixtures expose); run the baseline suite on all three cores | Missing-image warnings, Python image/workspace APIs and configurable JS/.NET limits stay consumer-driven |
 | 4 | Verify published packages and consumer behavior; record evidence per core | Run the profile for each implemented extension; no release waits on every extension |
 
-Each repository keeps its own branch, PR, CI and release gates, and lists its
-dependency on the shared baseline fixtures in its `UPSTREAM_REQUESTS.md`. There
+Each repository keeps its own branch, PR, CI and release gates, and the
+shared baseline fixtures they depend on are tracked in [Spec #9](https://github.com/mdzip-project/mdzip-spec/issues/9). There
 is no central tracking issue or shared release train.
 
 ## Maintenance
